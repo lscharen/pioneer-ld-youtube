@@ -1,0 +1,4 @@
+pyserial>=3.5
+requests>=2.31
+selenium>=4.20
+screeninfo>=0.8

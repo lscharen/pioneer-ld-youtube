@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>LaserDisc Player</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; height: 100%; }
+  #player { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; }
+  #idle {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    color: #333; font: 48px monospace; background: #000; z-index: 10;
+  }
+</style>
+</head>
+<body>
+<div id="idle">NO DISC</div>
+<div id="player"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+// Exposes window.ld* functions that ld_player.py drives via
+// Selenium's execute_script -- this is the "remote control a browser"
+// bridge between the Python serial server and the on-screen video.
+var ytPlayer = null;
+var ldReady = false;
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('player', {
+    width: '100%',
+    height: '100%',
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      modestbranding: 1,
+      rel: 0,
+      iv_load_policy: 3
+    },
+    events: {
+      onReady: function () { ldReady = true; }
+    }
+  });
+}
+
+function ldLoadAndPlay(videoId, startSeconds) {
+  document.getElementById('idle').style.display = 'none';
+  ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSeconds || 0 });
+}
+
+function ldPlay() { ytPlayer.playVideo(); }
+function ldPause() { ytPlayer.pauseVideo(); }
+function ldSeek(seconds) { ytPlayer.seekTo(seconds, true); }
+function ldSetRate(rate) { ytPlayer.setPlaybackRate(rate); }
+function ldStop() {
+  ytPlayer.stopVideo();
+  document.getElementById('idle').style.display = 'flex';
+}
+
+function ldGetState() {
+  if (!ldReady) return { ready: false };
+  return {
+    ready: true,
+    playerState: ytPlayer.getPlayerState(),
+    currentTime: ytPlayer.getCurrentTime(),
+    duration: ytPlayer.getDuration(),
+    videoId: ytPlayer.getVideoData ? ytPlayer.getVideoData().video_id : null
+  };
+}
+</script>
+</body>
+</html>
