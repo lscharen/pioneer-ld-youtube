@@ -1,12 +1,10 @@
 # Pioneer LD-V8000 -> YouTube LaserDisc emulator
 
+**A significant portion of this code was generated using AI**
+
 A Python server that listens on a serial port, speaks the Pioneer
 LD-V8000/LD-V4000-family RS-232 LaserDisc control protocol, and plays back a
-YouTube playlist -- one video per LaserDisc "chapter" -- full-screen in
-Chrome. Point any real Pioneer LD controller, barcode-driven kiosk
-interface, or old interactive-video software at it and it should behave
-like a disc is loaded.
-
+YouTube playlist, full-screen in Chrome. 
 ## How it works
 
 - `ld_protocol.py` -- parses/encodes the wire protocol (ASCII, `<CR>`-terminated,
@@ -52,7 +50,7 @@ through, e.g. to override the playlist: `./run.sh --playlist PLotherOne`.
 
 ### Windows (native, not WSL)
 
-Running directly on Windows avoids the USB passthrough dance WSL2 requires
+Running directly on Windows avoids the USB passthrough WSL2 requires
 (`usbipd-win`) for reaching a USB-to-serial adapter -- Windows sees the cable
 natively as a `COM` port.
 
